@@ -68,21 +68,54 @@ Each category has its **own schema**, ensuring relevant fields only.
 ## 🧱 Project Architecture
 
 smart_doc_assistant/
-├── data/
-│ └── labeled_samples.csv
-├── artifacts/
-│ └── classifier.pkl
-├── src/
-│ ├── app.py
-│ ├── controllers/
-│ ├── models/
-│ ├── extractors/
-│ ├── schemas/
-│ ├── utils/
-│ └── views/
-├── tests/
+│
+├── README.md
 ├── requirements.txt
-└── README.md
+├── .gitignore
+│
+├── data/
+│ ├── raw/ # your collected texts (optional)
+│ ├── labeled_samples.csv # text + category (for training)
+│ └── demo_inputs.txt # 5-10 demo notices
+│
+├── artifacts/ # saved model/vectorizer after training
+│ ├── vectorizer.pkl
+│ └── classifier.pkl
+│
+├── src/
+│ ├── app.py # main entry
+│ │
+│ ├── controllers/
+│ │ ├── train_controller.py # trains model
+│ │ └── analyze_controller.py # runs full pipeline on input text
+│ │
+│ ├── models/
+│ │ ├── category_classifier.py # ML model wrapper
+│ │ └── priority_scorer.py # priority logic
+│ │
+│ ├── extractors/
+│ │ ├── base_extractor.py # interface
+│ │ ├── common_extractor.py # date/time/location + keylines + summary
+│ │ ├── exam_extractor.py
+│ │ ├── routine_extractor.py
+│ │ ├── scholarship_extractor.py
+│ │ ├── job_extractor.py
+│ │ └── seminar_extractor.py
+│ │
+│ ├── schemas/
+│ │ └── schemas.py # Python dict schemas per category
+│ │
+│ ├── utils/
+│ │ ├── text_cleaner.py # normalize Bangla/English, whitespace
+│ │ ├── regex_bank.py # all regex patterns in one place
+│ │ ├── sentence_splitter.py
+│ │ └── metrics.py # evaluation helpers
+│ │
+│ └── views/
+│ ├── cli_view.py # prints nicely
+│ └── json_view.py # structured JSON output
+│
+└── tests/ # optional later
 
 Design principles:
 
